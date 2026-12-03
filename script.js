@@ -58,6 +58,7 @@ if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').mat
 // Our work, in the order we made it. The last five close the story as a bento: four cards beside the featured final piece.
 // Files live in assignment_downloads/, covers in assignment_downloads/covers/. Leave pdf, cover, href, or video empty until that file is ready; it shows as a placeholder.
 // pdf: what the cover opens. cover: an image of the PDF's first page. video: a YouTube or Vimeo embed URL.
+// embed: a YouTube embed URL played right in the card's cover (portrait, for a Short).
 const work = [
   { title: 'Needfinding', pdf: 'assignment_downloads/A1.pdf', cover: 'assignment_downloads/covers/A1.jpg', files: [{ label: 'PowerPoint', type: 'slides', href: 'assignment_downloads/A1.pptx' }] },
   { title: 'POVs, HMWs and experience prototypes', pdf: 'assignment_downloads/A2.pdf', cover: 'assignment_downloads/covers/A2.jpg', files: [{ label: 'PowerPoint', type: 'slides', href: 'assignment_downloads/A2.pptx' }] },
@@ -66,7 +67,7 @@ const work = [
   { title: 'Interactive medium-fi prototype', pdf: 'assignment_downloads/A6.pdf', cover: 'assignment_downloads/covers/A6.jpg', files: [{ label: 'Prototype', type: 'link', href: 'https://www.figma.com/proto/q1CqyCqSM2ClbAZqmbeeVK/A6-Prototype?node-id=4-792&p=f&t=dXI3bme3f0bfRXHn-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A792&show-proto-sidebar=1' }, { label: 'Figma', type: 'design', href: 'https://www.figma.com/design/q1CqyCqSM2ClbAZqmbeeVK/A6-Prototype?node-id=0-1&p=f&t=dXI3bme3f0bfRXHn-0' }, { label: 'README', type: 'doc', href: 'assignment_downloads/A6_README.pdf' }] },
   { title: 'Heuristic evaluation synthesis', pdf: 'assignment_downloads/A9_Heuristic_Evaluation.pdf', cover: 'assignment_downloads/covers/A9.jpg', files: [{ label: 'PDF', type: 'doc', href: 'assignment_downloads/A9_Heuristic_Evaluation.pdf' }, { label: 'Spreadsheet', type: 'sheet', href: 'assignment_downloads/A9_Heuristic_Evaluation.xlsx' }] },
   { title: 'Interactive high-fi prototype', pdf: '', cover: '', files: [{ label: 'PowerPoint', type: 'slides', href: '' }, { label: 'Prototype', type: 'link', href: '' }, { label: 'README', type: 'doc', href: '' }] },
-  { title: 'Poster, pitch and demo video', pdf: '', cover: '', files: [{ label: 'PowerPoint', type: 'slides', href: '' }, { label: 'Script', type: 'doc', href: '' }, { label: 'Poster', type: 'image', href: '' }, { label: 'Poster source', type: 'source', href: '' }, { label: 'Watch demo', type: 'video', video: '' }, { label: 'Download demo', type: 'download', href: '' }] },
+  { title: 'Poster, pitch and demo video', pdf: '', cover: '', files: [{ label: 'PowerPoint', type: 'slides', href: '' }, { label: 'Script', type: 'doc', href: '' }, { label: 'Poster', type: 'image', href: '' }, { label: 'Poster source', type: 'source', href: '' }, { label: 'Demo on YouTube', type: 'link', href: 'https://youtube.com/shorts/y89TyvVB_8g' }, { label: 'Download demo', type: 'download', href: 'assignment_downloads/Demo_Video.mp4.zip' }], embed: 'https://www.youtube.com/embed/y89TyvVB_8g?rel=0' },
   { title: 'Final report', pdf: '', cover: '', files: [{ label: 'Word doc', type: 'doc', href: '' }, { label: 'PDF', type: 'doc', href: '' }] },
 ];
 const workGrid = document.getElementById('work-grid');
@@ -129,6 +130,8 @@ work.forEach((piece, index) => {
     cover.rel = 'noopener';
     cover.setAttribute('aria-label', `Open the ${piece.title} PDF`);
     cover.innerHTML = '<span class="work-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
+  } else if (piece.embed) {
+    cover.classList.add('has-embed');
   } else {
     card.classList.add('is-pending');
     // One span per letter so the letters can hop in a wave on hover.
@@ -143,6 +146,19 @@ work.forEach((piece, index) => {
       soon.append(span);
     });
     cover.append(soon);
+  }
+  if (piece.embed) {
+    const frame = document.createElement('div');
+    frame.className = 'work-embed';
+    const iframe = document.createElement('iframe');
+    iframe.src = piece.embed;
+    iframe.title = `${piece.title}: video`;
+    iframe.loading = 'lazy';
+    iframe.allow = 'encrypted-media; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    frame.append(iframe);
+    cover.append(frame);
   }
   if (piece.cover) {
     const image = document.createElement('img');

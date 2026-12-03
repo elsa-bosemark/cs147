@@ -164,6 +164,11 @@ a.work-cover:hover .work-open svg{transform:translate(2px,-2px)}
 /* Work we haven't made yet is a sealed kraft seed packet: crimped top, a tear line, and a mono label. */
 div.work-cover{background:var(--kraft) url('assets/kraft.webp') 0 0/200px;clip-path:var(--crimp)}
 div.work-cover::before{content:'';position:absolute;left:var(--space-3);right:var(--space-3);top:22px;border-top:1.5px dashed rgba(62,56,48,.45)}
+/* A card with a video plays it in its cover, framed like a print; a Short shows with black bars at the sides. */
+div.work-cover.has-embed{padding:8px;background:var(--card);box-shadow:var(--shadow-photo);clip-path:none}
+div.work-cover.has-embed::before{content:none}
+.work-embed{width:100%;height:100%;background:#000}
+.work-embed iframe{display:block;width:100%;height:100%;border:0}
 .work-soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:pre;font:400 12px/1 var(--font-mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-body)}
 .work-soon span{display:inline-block}
 .work-card.is-pending:hover .work-soon span{animation:hop .6s var(--ease) both;animation-delay:calc(var(--i) * 35ms)}
