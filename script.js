@@ -67,7 +67,7 @@ const work = [
   { title: 'Interactive medium-fi prototype', pdf: 'assignment_downloads/A6.pdf', cover: 'assignment_downloads/covers/A6.jpg', files: [{ label: 'Prototype', type: 'link', href: 'https://www.figma.com/proto/q1CqyCqSM2ClbAZqmbeeVK/A6-Prototype?node-id=4-792&p=f&t=dXI3bme3f0bfRXHn-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A792&show-proto-sidebar=1' }, { label: 'Figma', type: 'design', href: 'https://www.figma.com/design/q1CqyCqSM2ClbAZqmbeeVK/A6-Prototype?node-id=0-1&p=f&t=dXI3bme3f0bfRXHn-0' }, { label: 'README', type: 'doc', href: 'assignment_downloads/A6_README.pdf' }] },
   { title: 'Heuristic evaluation synthesis', pdf: 'assignment_downloads/A9_Heuristic_Evaluation.pdf', cover: 'assignment_downloads/covers/A9.jpg', files: [{ label: 'PDF', type: 'doc', href: 'assignment_downloads/A9_Heuristic_Evaluation.pdf' }, { label: 'Spreadsheet', type: 'sheet', href: 'assignment_downloads/A9_Heuristic_Evaluation.xlsx' }] },
   { title: 'Interactive high-fi prototype', pdf: '', cover: '', files: [{ label: 'PowerPoint', type: 'slides', href: '' }, { label: 'Prototype', type: 'link', href: '' }, { label: 'README', type: 'doc', href: '' }] },
-  { title: 'Poster, pitch and demo video', pdf: '', cover: '', files: [{ label: 'Pitch slide', type: 'slides', href: 'assignment_downloads/Pitch_Slide.png' }, { label: 'Pitch script', type: 'doc', href: 'assignment_downloads/Pitch_Script.pdf' }, { label: 'Poster', type: 'image', href: 'assignment_downloads/Poster.png' }, { label: 'Poster source', type: 'source', href: '' }, { label: 'Demo on YouTube', type: 'link', href: 'https://youtube.com/shorts/y89TyvVB_8g' }, { label: 'Download demo', type: 'download', href: 'assignment_downloads/Demo_Video.mp4.zip' }], embed: 'https://www.youtube.com/embed/y89TyvVB_8g?rel=0' },
+  { title: 'Poster, pitch and demo video', pdf: '', cover: '', files: [{ label: 'Pitch slide', type: 'slides', href: 'assignment_downloads/Pitch_Slide.png' }, { label: 'Pitch script', type: 'doc', href: 'assignment_downloads/Pitch_Script.pdf' }, { label: 'Poster', type: 'image', href: 'assignment_downloads/Poster.png' }, { label: 'Demo on YouTube', type: 'link', href: 'https://youtube.com/shorts/y89TyvVB_8g' }, { label: 'Download demo', type: 'download', href: 'assignment_downloads/Demo_Video.mp4.zip' }], embed: 'https://www.youtube.com/embed/y89TyvVB_8g?rel=0' },
   { title: 'Final report', pdf: '', cover: '', files: [{ label: 'Word doc', type: 'doc', href: '' }, { label: 'PDF', type: 'doc', href: '' }] },
 ];
 const workGrid = document.getElementById('work-grid');
@@ -80,7 +80,6 @@ const fileIcons = {
   link: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
   design: '<path d="M9 3h3v6H9a3 3 0 0 1 0-6zM12 3h3a3 3 0 0 1 0 6h-3zM9 9h3v6H9a3 3 0 0 1 0-6zM9 15h3v3a3 3 0 1 1-3-3z"/><circle cx="15" cy="12" r="3"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
-  source: '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
   video: '<path d="M7 4v16l13-8z"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   sheet: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
